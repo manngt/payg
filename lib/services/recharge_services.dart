@@ -254,6 +254,30 @@ class RechargeServices {
     }
   }
 
+  static Future<dynamic> getUsaPhone(
+      String reqPassword, String reqEmail) async {
+    //get CHolderID
+    var reqCHolderID = await getCHolderID();
+    //Prepare Uri
+    var url = Uri.parse(
+        '${ApiResources.baseUri! + ApiResources.byUsaPhone}?ReqMerchantID=${ApiResources.reqMerchantID}&ReqToken=${ApiResources.reqToken}&ReqCHolderID=$reqCHolderID&ReqPassword=$reqPassword&ReqEmail=$reqEmail');
+    //Send card transfer
+    http.Response response;
+    try {
+      response = await http.get(url, headers: {
+        HttpHeaders.contentTypeHeader: "application/x-www-form-urlencoded"
+      });
+    } catch (e) {
+      return 'Error: ${e.toString()}';
+    }
+    //validates that http response is ok code 200
+    if (response.statusCode == 200) {
+      return jsonDecode(response.body);
+    } else {
+      return 'Error en el servidor: ${response.body}';
+    }
+  }
+
   static Future<dynamic> getLoadPayPal(
       String reqPassword, String reqTotal, String reqReference) async {
     //get CHolderID

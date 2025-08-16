@@ -206,6 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       ),
                                     ),
                                     border: InputBorder.none),
+                                keyboardType: TextInputType.phone,
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
                                     return S.of(context).required;

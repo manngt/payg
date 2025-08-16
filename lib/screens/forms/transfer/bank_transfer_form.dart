@@ -407,6 +407,7 @@ class _BankTransferFormState extends State<BankTransferForm>
                                     ),
                                   ),
                                   border: InputBorder.none),
+                              keyboardType: TextInputType.phone,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return S.of(context).required;

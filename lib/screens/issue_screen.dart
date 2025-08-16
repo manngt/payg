@@ -8,6 +8,7 @@ import 'package:gpay/screens/forms/issue/visa_balance_form.dart';
 import 'package:gpay/screens/forms/issue/visa_request_form.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gpay/screens/forms/drbeneficiary_form.dart';
+import 'package:gpay/screens/forms/venbeneficiary_form.dart';
 
 class IssueScreen extends StatefulWidget {
   const IssueScreen({Key? key}) : super(key: key);
@@ -273,6 +274,43 @@ class _IssueScreenState extends State<IssueScreen> with WidgetsBindingObserver {
                             context,
                             MaterialPageRoute(
                               builder: (context) => const DrBeneficiaryForm(),
+                            ));
+                      },
+                    ),
+                    decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                      color: Color(0xFF00CAB2),
+                    ),
+                    margin: const EdgeInsets.only(bottom: 10.0),
+                    padding: const EdgeInsets.only(left: 20.0),
+                    width: 325,
+                    height: 70,
+                  ),
+                  Container(
+                    child: TextButton(
+                      child: Row(
+                        children: [
+                          Container(
+                            child: Image.asset('images/icons/card_icon.png'),
+                            height: 50.0,
+                            margin: const EdgeInsets.only(right: 20.0),
+                            width: 50.0,
+                          ),
+                          Text(
+                            S.of(context).venBeneficiary,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'VarelaRoundRegular',
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold),
+                          )
+                        ],
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const VenBeneficiaryForm(),
                             ));
                       },
                     ),

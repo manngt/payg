@@ -412,6 +412,7 @@ class _GpsAccountTransferFormState extends State<GpsAccountTransferForm>
                                     ),
                                   ),
                                   border: InputBorder.none),
+                              keyboardType: TextInputType.phone,
                               obscureText: true,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {

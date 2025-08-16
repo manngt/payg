@@ -28,7 +28,7 @@ class _IdentityCheckScreenState extends State<IdentityCheckScreen> {
 
   Widget build(BuildContext context) {
     var url =
-        'https://gpspay.io/spa/xcmo/securew/mati_cproof.asp?CHolderID=${registrationSuccessResponse!.cHolderId}';
+        'https://gpspay.io/spa/xcmo/securew/didit_cproof.asp?CHolderID=${registrationSuccessResponse!.cHolderId}';
     var ulrTest = 'https://www.google.com';
 
     return Scaffold(
@@ -49,9 +49,9 @@ class _IdentityCheckScreenState extends State<IdentityCheckScreen> {
           ),
         ),
       ),
-      body: WebView(
-        initialUrl: url,
-      ),
+     // body: WebView(
+      //  initialUrl: url,
+    //  ),
     );
   }
 }

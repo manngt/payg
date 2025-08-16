@@ -19,7 +19,13 @@ class _VirtualCardIssueFormState extends State<VirtualCardIssueForm>
   final _formKey = GlobalKey<FormState>();
   final GlobalKey<ScaffoldState> scaffoldStateKey = GlobalKey<ScaffoldState>();
   final _passwordController = TextEditingController();
+  final _phoneNumberController = TextEditingController(); // Added phone number controller
+
   bool isProcessing = false;
+  String _selectedCountryCode = '1'; // Default country code
+  String phoneNumber = ''; // Declare as instance variable
+  final List<String> _countryCodes = ['1','54','591','55','56','57','506','593','503','594','502','592','509','504','52','507','595','51','598']; // List of country codes
+
   //functions for dialogs
   _showSuccessResponse(
       BuildContext context, AuthorizationResponse authorizationResponse) {
@@ -134,20 +140,25 @@ class _VirtualCardIssueFormState extends State<VirtualCardIssueForm>
     });
   }
 
-  //Execute registration
+  // Execute transaction
   _executeTransaction(BuildContext context) async {
+    // Combine country code and phone number
+    String formattedPhoneNumber = '$_selectedCountryCode${_phoneNumberController.text.trim()}';
+
     setState(() {
       isProcessing = true;
     });
+
     await PurchaseService.getVirtualCardIssue(
+      formattedPhoneNumber, // Pass the combined phone number
       _passwordController.text,
     )
         .then((response) => {
-              if (response['ErrorCode'] != null)
-                {
-                  _checkResponse(context, response),
-                }
-            })
+      if (response['ErrorCode'] != null)
+        {
+          _checkResponse(context, response),
+        }
+    })
         .catchError((error) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -164,6 +175,7 @@ class _VirtualCardIssueFormState extends State<VirtualCardIssueForm>
     });
     _resetForm();
   }
+
 
   _offScanning() async {
     final prefs = await SharedPreferences.getInstance();
@@ -217,6 +229,73 @@ class _VirtualCardIssueFormState extends State<VirtualCardIssueForm>
                       child: ListView(
                         children: [
                           Container(
+                            margin: const EdgeInsets.only(bottom: 15.0),
+                            padding: const EdgeInsets.only(left: 10.0),
+                            width: 300,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: const Color(0XFF01ACCA),
+                              ),
+                              borderRadius: const BorderRadius.all(
+                                  Radius.circular(30.0)),
+                            ),
+                            child: Row(
+                              children: [
+                                DropdownButton<String>(
+                                  value: _selectedCountryCode,
+                                  onChanged: (String? newValue) {
+                                    setState(() {
+                                      _selectedCountryCode = newValue!;
+                                    });
+                                  },
+                                  items: _countryCodes.map<DropdownMenuItem<String>>((String value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value,
+                                      child: Text(value),
+                                    );
+                                  }).toList(),
+                                ),
+                                SizedBox(width: 8.0),
+                                Expanded(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: const Color(0XFF01ACCA),
+                                      ),
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(30.0)),
+                                    ),
+                                    child: TextField(
+                                      controller: _phoneNumberController,
+                                      keyboardType: TextInputType.phone,
+                                      decoration: InputDecoration(
+                                        label: Text(
+                                          S.of(context).cellPhone,
+                                          style: const TextStyle(
+                                            color: Colors.black26,
+                                            fontFamily: 'VarelaRoundRegular',
+                                          ),
+                                        ),
+                                        border: InputBorder.none,
+                                        contentPadding: const EdgeInsets.symmetric(horizontal: 10.0),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            margin: const EdgeInsets.only(bottom: 15.0),
+                            padding: const EdgeInsets.only(left: 10.0),
+                            width: 300,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: const Color(0XFF01ACCA),
+                              ),
+                              borderRadius: const BorderRadius.all(
+                                  Radius.circular(30.0)),
+                            ),
                             child: TextFormField(
                               decoration: InputDecoration(
                                   label: Text(
@@ -236,15 +315,6 @@ class _VirtualCardIssueFormState extends State<VirtualCardIssueForm>
                               controller: _passwordController,
                               obscureText: true,
                             ),
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: const Color(0XFF01ACCA),
-                                ),
-                                borderRadius: const BorderRadius.all(
-                                    Radius.circular(30.0))),
-                            margin: const EdgeInsets.only(bottom: 15.0),
-                            padding: const EdgeInsets.only(left: 10.0),
-                            width: 300,
                           ),
                           Visibility(
                             child: Container(
@@ -266,7 +336,7 @@ class _VirtualCardIssueFormState extends State<VirtualCardIssueForm>
                               decoration: const BoxDecoration(
                                   color: Color(0xFF00CAB2),
                                   borderRadius:
-                                      BorderRadius.all(Radius.circular(25.0))),
+                                  BorderRadius.all(Radius.circular(25.0))),
                               width: 300.0,
                             ),
                             visible: !isProcessing,

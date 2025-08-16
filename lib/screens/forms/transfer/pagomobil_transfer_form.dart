@@ -3,7 +3,10 @@ import 'package:gpay/generated/l10n.dart';
 import 'package:gpay/models/transfer/movil_pay_bank.dart';
 import 'package:gpay/models/transfer/movil_pay_bank_list.dart';
 import 'package:gpay/models/transfer/pagomobil_pay_response.dart';
+import 'package:gpay/models/ven_benef_list.dart';
+import 'package:gpay/models/ven_benef.dart';
 import 'package:gpay/services/system_errors.dart';
+import 'package:gpay/services/general_services.dart';
 import 'package:gpay/services/transfer_services.dart';
 import 'package:gpay/widgets/transfer_disclosure_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,9 +29,12 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
   final _SINController = TextEditingController();
   bool isProcessing = false;
   bool banksLoaded = false;
+  bool beneficiariesLoaded = false;
   PagoMobilPayResponse pagoMobilPayResponse = PagoMobilPayResponse();
   MovilPayBank? movilPayBankSelected;
   MovilPayBankList? movilPayBanks;
+  VenBenef? venBenefSelected;
+  VenBenefList? venBeneficiaries;
 
 
   //function to obtain bank account for picker
@@ -39,6 +45,16 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
             banksLoaded = true;
           })
         });
+  }
+
+  //function to obtain VEN BenefID for picker
+  _getVenBenefID() async {
+    await GeneralServices.getVenBenefID().then((list) => {
+      setState(() {
+        venBeneficiaries = VenBenefList.fromJson(list);
+        beneficiariesLoaded = true;
+      })
+    });
   }
 
   //functions for dialogs
@@ -63,22 +79,6 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
                           children: [
                             SizedBox(
                               child: Text(
-                                S.of(context).authorization,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              width: 150,
-                            ),
-                            SizedBox(
-                              child: Text(pagoMobilPayResponse.authNo.toString()),
-                              width: 150,
-                            ),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            SizedBox(
-                              child: Text(
                                 S.of(context).result,
                                 style: const TextStyle(
                                     fontWeight: FontWeight.bold),
@@ -95,7 +95,7 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
                           children: [
                             SizedBox(
                               child: Text(
-                                S.of(context).debited,
+                                S.of(context).debitedusd,
                                 style: const TextStyle(
                                     fontWeight: FontWeight.bold),
                               ),
@@ -104,6 +104,39 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
                             SizedBox(
                               child:
                                   Text(pagoMobilPayResponse.totalDebit.toString()),
+                              width: 150,
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            SizedBox(
+                              child: Text(
+                                S.of(context).rate,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              width: 150,
+                            ),
+                            SizedBox(
+                              child: Text(pagoMobilPayResponse.rate.toString()),
+                              width: 150,
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            SizedBox(
+                              child: Text(
+                                S.of(context).amountDOP,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              width: 150,
+                            ),
+                            SizedBox(
+                              child:
+                              Text(pagoMobilPayResponse.totalSend.toString()),
                               width: 150,
                             ),
                           ],
@@ -210,9 +243,9 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
     await TransferServices.getIntMovilPay(
             _passwordController.text,
             _amountController.text,
-            _recipientController.text,
-            movilPayBankSelected!.bankID.toString(),
-            _SINController.text)
+            venBenefSelected!.recipient.toString(),
+            venBenefSelected!.bankID.toString(),
+            venBenefSelected!.benefID.toString(),)
         .then((response) => {
               if (response['ErrorCode'] != null)
                 {
@@ -243,7 +276,7 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
 
   @override
   void initState() {
-    _getMovilPayBanks();
+    _getVenBenefID();
     _offScanning();
     super.initState();
   }
@@ -289,54 +322,54 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
                       child: ListView(
                         children: [
                           TransferDisclosureWidget(
-                              text: S.of(context).toMobileDisclosure),
-                          banksLoaded
+                              text: S.of(context).toVENDisclosure),
+                          beneficiariesLoaded
                               ? Container(
-                                  child: DropdownButton<MovilPayBank>(
-                                    hint: Text(
-                                      S.of(context).selectBankAccount,
-                                      style: const TextStyle(
-                                        color: Colors.black26,
-                                        fontFamily: 'VarelaRoundRegular',
-                                      ),
+                                child: DropdownButton<VenBenef>(
+                                  hint: Text(
+                                    S.of(context).selectVENBeneficiary,
+                                    style: const TextStyle(
+                                      color: Colors.black26,
+                                      fontFamily: 'VarelaRoundRegular',
                                     ),
-                                    value: movilPayBankSelected,
-                                    onChanged: (MovilPayBank? value) {
-                                      setState(() {
-                                        movilPayBankSelected = value;
-                                      });
-                                    },
-                                    items: movilPayBanks!.movilPayBanks!
-                                        .map((MovilPayBank movilPayBank) {
-                                      return DropdownMenuItem<MovilPayBank>(
-                                        value: movilPayBank,
-                                        child: Container(
-                                          padding:
-                                              const EdgeInsets.only(left: 5.0),
-                                          width: 250,
-                                          child: Text(
-                                            movilPayBank.bankName.toString(),
-                                            style: const TextStyle(
-                                              color: Colors.black,
-                                              fontFamily: 'VarelaRoundRegular',
-                                            ),
+                                  ),
+                                  value: venBenefSelected,
+                                  onChanged: (VenBenef? value) {
+                                    setState(() {
+                                      venBenefSelected = value;
+                                    });
+                                  },
+                                  items: venBeneficiaries!.VenBeneficiaries!
+                                      .map((VenBenef venBenef) {
+                                    return DropdownMenuItem<VenBenef>(
+                                      value: venBenef,
+                                      child: Container(
+                                        padding:
+                                        const EdgeInsets.only(left: 5.0),
+                                        width: 250,
+                                        child: Text(
+                                          '${venBenef.benefID} - ${venBenef.benefName}',
+                                          style: const TextStyle(
+                                            color: Colors.black,
+                                            fontFamily: 'VarelaRoundRegular',
                                           ),
                                         ),
-                                      );
-                                    }).toList(),
-                                  ),
-                                  decoration: BoxDecoration(
-                                      border: Border.all(
-                                        color: const Color(0XFF01ACCA),
                                       ),
-                                      borderRadius: const BorderRadius.all(
-                                          Radius.circular(30.0))),
-                                  margin: const EdgeInsets.only(bottom: 15.0),
-                                  padding: const EdgeInsets.only(left: 10.0),
-                                  width: 300,
-                                )
+                                    );
+                                  }).toList(),
+                                ),
+                                decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: const Color(0XFF01ACCA),
+                                    ),
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(30.0))),
+                                margin: const EdgeInsets.only(bottom: 15.0),
+                                padding: const EdgeInsets.only(left: 10.0),
+                                width: 300,
+                              )
                               : Container(
-                                  child: TextField(
+                                  child: TextFormField(
                                     decoration: InputDecoration(
                                         label: Text(
                                           S.of(context).noBankAccounts,
@@ -388,62 +421,6 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
                             child: TextFormField(
                               decoration: InputDecoration(
                                   label: Text(
-                                    S.of(context).cellphone,
-                                    style: const TextStyle(
-                                      color: Colors.black26,
-                                      fontFamily: 'VarelaRoundRegular',
-                                    ),
-                                  ),
-                                  border: InputBorder.none),
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return S.of(context).required;
-                                }
-                              },
-                              controller: _recipientController,
-                            ),
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: const Color(0XFF01ACCA),
-                                ),
-                                borderRadius: const BorderRadius.all(
-                                    Radius.circular(30.0))),
-                            margin: const EdgeInsets.only(bottom: 15.0),
-                            padding: const EdgeInsets.only(left: 10.0),
-                            width: 300,
-                          ),
-                          Container(
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                  label: Text(
-                                    S.of(context).cedulaNumber,
-                                    style: const TextStyle(
-                                      color: Colors.black26,
-                                      fontFamily: 'VarelaRoundRegular',
-                                    ),
-                                  ),
-                                  border: InputBorder.none),
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return S.of(context).required;
-                                }
-                              },
-                              controller: _SINController,
-                            ),
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: const Color(0XFF01ACCA),
-                                ),
-                                borderRadius: const BorderRadius.all(
-                                    Radius.circular(30.0))),
-                            margin: const EdgeInsets.only(bottom: 15.0),
-                            padding: const EdgeInsets.only(left: 10.0),
-                            width: 300,
-                          ),
-                          Container(
-                            child: TextFormField(
-                              decoration: InputDecoration(
-                                  label: Text(
                                     S.of(context).webPin,
                                     style: const TextStyle(
                                       color: Colors.black26,
@@ -451,6 +428,7 @@ class _PagoMobilPayTransferFormState extends State<PagoMobilPayTransferForm>
                                     ),
                                   ),
                                   border: InputBorder.none),
+                              keyboardType: TextInputType.phone,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return S.of(context).required;

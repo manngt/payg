@@ -4,11 +4,13 @@ import 'package:gpay/screens/recharge_screen.dart';
 import 'package:gpay/screens/forms/transfer/inv_ach_transfer_form.dart';
 import 'package:gpay/screens/forms/transfer/pagomobil_transfer_form.dart';
 import 'package:gpay/screens/forms/transfer/dr_transfer_form.dart';
+import 'package:gpay/screens/forms/transfer/mex_transfer_form.dart';
 import 'package:gpay/screens/forms/drbeneficiary_form.dart';
 
 String flagURL = 'https://flagcdn.com/w40/do.png';
 String flagURL1 = 'https://flagcdn.com/w40/gt.png';
 String flagURL2 = 'https://flagcdn.com/w40/ve.png';
+String flagURL3 = 'https://flagcdn.com/w40/mx.png';
 
 class InternTransferForm extends StatelessWidget {
   const InternTransferForm({Key? key}) : super(key: key);
@@ -26,7 +28,7 @@ class InternTransferForm extends StatelessWidget {
                     children: [
                       Positioned(
                         child: Text(
-                          S.of(context).internationaltransfer,
+                          S.of(context).internTransfer,
                           style: const TextStyle(
                             color: Colors.white,
                             fontFamily: 'VarelaRoundRegular',
@@ -64,7 +66,7 @@ class InternTransferForm extends StatelessWidget {
                       ),
                       SizedBox(width: 10),
                       Text(
-                        S.of(context).domrepublic,
+                        S.of(context).dominicanRepublic,
                         style: const TextStyle(
                           color: Color(0XFF01ACCA),
                           fontFamily: 'VarelaRoundRegular',

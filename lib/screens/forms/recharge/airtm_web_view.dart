@@ -33,9 +33,9 @@ class _AirTmWebViewState extends State<AirTmWebView> {
               fontWeight: FontWeight.bold),
         ),
       ),
-      body: WebView(
-        initialUrl: airTmUrl,
-      ),
+    //  body: WebView(
+   //     initialUrl: airTmUrl,
+    //  ),
     );
   }
 }

@@ -183,7 +183,7 @@ class _PasswordRecoveryFormState extends State<PasswordRecoveryForm>
           height: 150.0,
         ),
         title: Text(
-          S.of(context).changepassword,
+          S.of(context).changePassword,
           style: const TextStyle(
             color: Colors.white,
             fontFamily: 'VarealRoundRegular',

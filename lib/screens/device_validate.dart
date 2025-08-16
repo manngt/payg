@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:device_info/device_info.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:http/http.dart' as http;
 import 'package:gpay/screens/login_screen.dart';
 import 'package:gpay/screens/login_validator.dart';
@@ -48,14 +48,14 @@ class _DeviceInfoPageState extends State<DeviceInfoPage> {
       setState(() {
         deviceModel = androidInfo.model;
         osVersion = androidInfo.version.release;
-        androidId = androidInfo.androidId;
+        androidId = androidInfo.id;
       });
     } else if (Platform.isIOS) {
       IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
       setState(() {
         deviceModel = iosInfo.model;
         osVersion = iosInfo.systemVersion;
-        iOSIdentifier = iosInfo.identifierForVendor;
+        iOSIdentifier = iosInfo.identifierForVendor!;
       });
     }
     // After getting device info, send it to backend for validation

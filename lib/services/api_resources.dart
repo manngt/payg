@@ -93,8 +93,14 @@ class ApiResources {
   //Get DR Beneficiary
   static const String drBenefUri = 'customer/drbeneficiary';
 
+  //Get VEN Beneficiary
+  static const String venBenefUri = 'customer/venbeneficiary';
+
   //Get DR BenefID
   static const String drBenefIDUri = 'customer/get_drbenefID';
+
+  //Get VEN BenefID
+  static const String venBenefIDUri = 'customer/get_venbenefID';
 
   //Virtual Card Load
   static const String virtualCardLoadUri = 'virtual_card/load';
@@ -107,6 +113,9 @@ class ApiResources {
 
   //Intern Movil Pay
   static const String intmovilPayUri = 'card/intMovilPay/default.asp';
+
+  //Mexico Transfer
+  static const String mexTransferUri = 'card/transferMX/default.asp';
 
   //Recharge
   //Deposit Zelle: This method is used to load the customer account/card from domestic bank account
@@ -132,6 +141,9 @@ class ApiResources {
 
   //AirTm
   static const String loadAirTm = 'card/airtm';
+
+  //UsaPhone
+  static const String byUsaPhone = 'card/usaphone';
 
   //Paypal
   static const String loadPayPal = 'Card/LoadPayPal';

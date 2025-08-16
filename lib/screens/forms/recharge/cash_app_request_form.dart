@@ -20,6 +20,7 @@ class _CashAppRequestFormState extends State<CashAppRequestForm> {
   final _referenceController = TextEditingController();
   final _passwordController = TextEditingController();
   bool isProcessing = false;
+
   //functions for dialogs
   _showSuccessResponse(
       BuildContext context, AuthorizationResponse authorizationResponse) {

@@ -112,12 +112,12 @@ class PurchaseService {
     }
   }
 
-  static Future<dynamic> getVirtualCardIssue(String reqPassword) async {
+  static Future<dynamic> getVirtualCardIssue(String reqPhoneNumber, String reqPassword) async {
     //get CHolderID
     var reqCHolderID = await getCHolderID();
     //Prepare Uri
     var url = Uri.parse(
-        '${ApiResources.baseUri! + ApiResources.virtualCardIssueUri}?ReqMerchantID=${ApiResources.reqMerchantID}&ReqToken=${ApiResources.reqToken}&ReqCHolderID=$reqCHolderID&ReqPassword=$reqPassword');
+        '${ApiResources.baseUri! + ApiResources.virtualCardIssueUri}?ReqMerchantID=${ApiResources.reqMerchantID}&ReqToken=${ApiResources.reqToken}&ReqCHolderID=$reqCHolderID&ReqPhoneNumber=$reqPhoneNumber&ReqPassword=$reqPassword');
     //Send card transfer
     http.Response response;
     try {

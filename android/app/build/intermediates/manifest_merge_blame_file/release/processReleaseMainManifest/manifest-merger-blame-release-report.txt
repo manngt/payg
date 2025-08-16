@@ -1,0 +1,140 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="me.bgipay.gpay"
+4    android:versionCode="20"
+5    android:versionName="1.0.17" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.CAMERA" />
+11-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:3:5-64
+11-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:3:22-62
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:4:5-66
+12-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:4:22-64
+13
+14    <queries>
+14-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:44:5-65:15
+15
+16        <!-- If your app opens https URLs -->
+17        <intent>
+17-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:46:9-49:18
+18            <action android:name="android.intent.action.VIEW" />
+18-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:47:13-65
+18-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:47:21-62
+19
+20            <data android:scheme="https" />
+20-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:48:13-44
+20-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:48:19-41
+21        </intent>
+22        <!-- If your app makes calls -->
+23        <intent>
+23-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:51:9-54:18
+24            <action android:name="android.intent.action.DIAL" />
+24-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:52:13-65
+24-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:52:21-62
+25
+26            <data android:scheme="tel" />
+26-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:48:13-44
+26-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:48:19-41
+27        </intent>
+28        <!-- If your sends SMS messages -->
+29        <intent>
+29-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:56:9-59:18
+30            <action android:name="android.intent.action.SENDTO" />
+30-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:57:13-67
+30-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:57:21-64
+31
+32            <data android:scheme="smsto" />
+32-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:48:13-44
+32-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:48:19-41
+33        </intent>
+34        <!-- If your app sends emails -->
+35        <intent>
+35-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:61:9-64:18
+36            <action android:name="android.intent.action.SEND" />
+36-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:62:13-65
+36-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:62:21-62
+37
+38            <data android:mimeType="*/*" />
+38-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:48:13-44
+38-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:63:19-41
+39        </intent>
+40    </queries>
+41
+42    <application
+42-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:5:4-43:19
+43        android:extractNativeLibs="true"
+44        android:icon="@mipmap/ic_launcher"
+44-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:7:9-43
+45        android:label="Global Payment Services" >
+45-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:6:9-48
+46        <activity
+46-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:8:9-37:20
+47            android:name="me.bgipay.gpay.MainActivity"
+47-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:9:13-41
+48            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+48-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:12:13-163
+49            android:exported="true"
+49-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:15:13-36
+50            android:hardwareAccelerated="true"
+50-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:13:13-47
+51            android:launchMode="singleTop"
+51-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:10:13-43
+52            android:theme="@style/LaunchTheme"
+52-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:11:13-47
+53            android:windowSoftInputMode="adjustResize" >
+53-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:14:13-55
+54
+55            <!--
+56                 Specifies an Android theme to apply to this Activity as soon as
+57                 the Android process has started. This theme is visible to the user
+58                 while the Flutter UI initializes. After that, this theme continues
+59                 to determine the Window background behind the Flutter UI.
+60            -->
+61            <meta-data
+61-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:20:13-23:17
+62                android:name="io.flutter.embedding.android.NormalTheme"
+62-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:21:15-70
+63                android:resource="@style/NormalTheme" />
+63-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:22:15-52
+64            <!--
+65                 Displays an Android View that continues showing the launch screen
+66                 Drawable until Flutter paints its first frame, then this splash
+67                 screen fades out. A splash screen is useful to avoid any visual
+68                 gap between the end of Android's launch screen and the painting of
+69                 Flutter's first frame.
+70            -->
+71            <meta-data
+71-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:29:13-32:17
+72                android:name="io.flutter.embedding.android.SplashScreenDrawable"
+72-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:30:15-79
+73                android:resource="@drawable/launch_background" />
+73-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:31:15-61
+74
+75            <intent-filter>
+75-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:33:13-36:29
+76                <action android:name="android.intent.action.MAIN" />
+76-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:34:17-68
+76-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:34:25-66
+77
+78                <category android:name="android.intent.category.LAUNCHER" />
+78-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:35:17-76
+78-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:35:27-74
+79            </intent-filter>
+80        </activity>
+81        <!--
+82             Don't delete the meta-data below.
+83             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java
+84        -->
+85        <meta-data
+85-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:40:9-42:33
+86            android:name="flutterEmbedding"
+86-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:41:13-44
+87            android:value="2" />
+87-->C:\Users\Jose\ApkProjects\gpay\android\app\src\main\AndroidManifest.xml:42:13-30
+88    </application>
+89
+90</manifest>

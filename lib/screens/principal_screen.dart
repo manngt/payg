@@ -47,7 +47,6 @@ class _PrincipalScreenState extends State<PrincipalScreen>
   }
 
   //Close app
-
   _logOut() async {
     final prefs = await SharedPreferences.getInstance();
     Object? nowScanning = prefs.get('isScanning');
@@ -57,6 +56,18 @@ class _PrincipalScreenState extends State<PrincipalScreen>
           MaterialPageRoute(builder: (context) => const StartupScreen()));
     }
   }
+
+  Future<void> _manualLogout() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear(); // clears all session info
+    if (!mounted) return;
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const StartupScreen()),
+          (route) => false,
+    );
+  }
+
 
   //Clean persistent user data
   _cleanPreferences() async {
@@ -89,32 +100,33 @@ class _PrincipalScreenState extends State<PrincipalScreen>
   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
     super.didChangeAppLifecycleState(state);
 
-    switch (state) {
-      case AppLifecycleState.paused:
-        _logOut();
-        break;
+  //  switch (state) {
+  //    case AppLifecycleState.paused:
+  //      _logOut();
+  //      break;
 
-      case AppLifecycleState.resumed:
-        _logOut();
-        break;
+  //    case AppLifecycleState.resumed:
+  //      _logOut();
+  //      break;
 
-      case AppLifecycleState.inactive:
-        _logOut();
-        break;
+  //    case AppLifecycleState.inactive:
+  //      _logOut();
+  //      break;
 
-      case AppLifecycleState.detached:
-        _logOut();
-        break;
-    }
+  //    case AppLifecycleState.detached:
+  //      _logOut();
+  //      break;
+   // }
   }
 
   @override
   void initState() {
-    WidgetsBinding.instance!.addObserver(this);
+  //  WidgetsBinding.instance!.addObserver(this);
     _offScanning();
     _getUserData();
     super.initState();
   }
+
 
   Widget build(BuildContext context) {
     screenSize = MediaQuery.of(context).size;
@@ -124,11 +136,48 @@ class _PrincipalScreenState extends State<PrincipalScreen>
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        flexibleSpace: Image.asset(
-          'images/backgrounds/app_bar_header.png',
-          fit: BoxFit.fill,
-          height: 150.0,
+        iconTheme: const IconThemeData(color: Colors.white), // 👈 Make drawer icon white
+        flexibleSpace: Stack(
+          children: [
+            Image.asset(
+              'images/backgrounds/app_bar_header.png',
+              fit: BoxFit.fill,
+              height: 150.0,
+              width: double.infinity,
+            ),
+            Positioned(
+              right: 10,
+              top: 50,
+              child: IconButton(
+                icon: const Icon(Icons.logout, color: Colors.white),
+                  onPressed: () async {
+                    final shouldLogout = await showDialog<bool>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: const Text("Logout"),
+                        content: const Text("Are you sure you want to log out?"),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, false),
+                            child: const Text("Cancel"),
+                          ),
+                          TextButton(
+                            onPressed: () => Navigator.pop(context, true),
+                            child: const Text("Logout"),
+                          ),
+                        ],
+                      ),
+                    );
+
+                    if (shouldLogout == true) {
+                      _manualLogout();
+                    }
+                  }
+              ),
+            ),
+          ],
         ),
+        toolbarHeight: 150.0,
       ),
       body: SizedBox(
         child: Stack(
@@ -314,7 +363,7 @@ class _PrincipalScreenState extends State<PrincipalScreen>
                   Container(
                     child: TextButton(
                       child: Text(
-                        S.of(context).changepassword,
+                        S.of(context).changePassword,
                         style: const TextStyle(
                             color: Colors.white,
                             fontFamily: 'VarelaRoundRegular',

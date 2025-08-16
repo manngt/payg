@@ -1,0 +1,7 @@
+me.bgipay.gpay.app-pngs-0 C:\Users\Jose\ApkProjects\gpay\android\app\build\generated\res\pngs\release
+me.bgipay.gpay.app-resValues-1 C:\Users\Jose\ApkProjects\gpay\android\app\build\generated\res\resValues\release
+me.bgipay.gpay.app-packageReleaseResources-2 C:\Users\Jose\ApkProjects\gpay\android\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+me.bgipay.gpay.app-packageReleaseResources-3 C:\Users\Jose\ApkProjects\gpay\android\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+me.bgipay.gpay.app-release-4 C:\Users\Jose\ApkProjects\gpay\android\app\build\intermediates\merged_res\release\mergeReleaseResources
+me.bgipay.gpay.app-main-5 C:\Users\Jose\ApkProjects\gpay\android\app\src\main\res
+me.bgipay.gpay.app-release-6 C:\Users\Jose\ApkProjects\gpay\android\app\src\release\res

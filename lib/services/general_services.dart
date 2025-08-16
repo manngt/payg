@@ -195,13 +195,87 @@ class GeneralServices {
     }
   }
 
+  static Future<dynamic> getVenBeneficiary(
+      String reqCustName,
+      String reqDocid,
+      String reqBankCode,
+      String reqPhoneNo) async {
+    //get CHolderID
+    var reqCHolderID = await getCHolderID();
+    //Prepare Uri
+    var url = Uri.parse(
+        '${ApiResources.baseUri! + ApiResources.venBenefUri}?ReqMerchantID=${ApiResources.reqMerchantID}&ReqToken=${ApiResources.reqToken}&ReqCHolderID=$reqCHolderID&ReqCustName=$reqCustName&ReqDocid=$reqDocid&ReqBankID=$reqBankCode&ReqPhoneNo=$reqPhoneNo');
+    //send get for registration with parameters ReqMerchantID, ReqToken, ReqFirstName, ReqLastName, ReqMobileNo, ReqEmail, ReqCountryID, ReqSINTypeID, ReqSIN
+
+    http.Response response;
+    try {
+      response = await http.get(
+        url,
+        headers: {
+          HttpHeaders.contentTypeHeader: "application/x-www-form-urlencoded"
+        },
+      );
+    } catch (e) {
+      return 'Error en el envio http ${e.toString()}';
+    }
+
+    //Validates that http response is ok code 200
+
+    if (response.statusCode == 200) {
+      //if is ok return the decoded body of response, returns: CHolderID, UserName, CardNo, Currency and Balance
+      const codec = Windows1252Codec(allowInvalid: false);
+      final decoded = codec.decode(response.bodyBytes);
+      try {
+        return json.decode(decoded);
+      } catch (e) {
+        return 'Error en el objeto: ${e.toString()}';
+      }
+    } else {
+      return 'Error en el servidor: ${response.body}';
+    }
+  }
+
   static Future<dynamic> getDrBenefID() async {
     //get CHolderID
     var reqCHolderID = await getCHolderID();
     //Prepare Uri
     var url = Uri.parse(
         '${ApiResources.baseUri! + ApiResources.drBenefIDUri}?ReqMerchantID=${ApiResources.reqMerchantID}&ReqToken=${ApiResources.reqToken}&ReqCHolderID=$reqCHolderID');
-    //send get for registration with parameters ReqMerchantID, ReqToken, ReqFirstName, ReqLastName, ReqMobileNo, ReqEmail, ReqCountryID, ReqSINTypeID, ReqSIN
+
+    http.Response response;
+    try {
+      response = await http.get(
+        url,
+        headers: {
+          HttpHeaders.contentTypeHeader: "application/x-www-form-urlencoded"
+        },
+      );
+    } catch (e) {
+      return 'Error en el envio http ${e.toString()}';
+    }
+
+    //Validates that http response is ok code 200
+
+    if (response.statusCode == 200) {
+      //if is ok return the decoded body of response, returns: CHolderID, UserName, CardNo, Currency and Balance
+      const codec = Windows1252Codec(allowInvalid: false);
+      final decoded = codec.decode(response.bodyBytes);
+      try {
+        return json.decode(decoded);
+      } catch (e) {
+        return 'Error en el objeto: ${e.toString()}';
+      }
+    } else {
+      return 'Error en el servidor: ${response.body}';
+    }
+  }
+
+  static Future<dynamic> getVenBenefID() async {
+    //get CHolderID
+    var reqCHolderID = await getCHolderID();
+    //Prepare Uri
+    var url = Uri.parse(
+        '${ApiResources.baseUri! + ApiResources.venBenefIDUri}?ReqMerchantID=${ApiResources.reqMerchantID}&ReqToken=${ApiResources.reqToken}&ReqCHolderID=$reqCHolderID');
 
     http.Response response;
     try {

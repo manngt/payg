@@ -349,6 +349,7 @@ class _CardTransferFormState extends State<CardTransferForm>
                                     ),
                                   ),
                                   border: InputBorder.none),
+                              keyboardType: TextInputType.phone,
                               obscureText: true,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {

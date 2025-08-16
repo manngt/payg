@@ -4,6 +4,7 @@ import 'package:gpay/screens/forms/shop/shop_form.dart';
 import 'package:gpay/screens/forms/shop/transaction_form.dart';
 import 'package:gpay/screens/forms/shop/virtual_card_issue_form.dart';
 import 'package:gpay/screens/forms/shop/visa_transactions_form.dart';
+import 'package:gpay/screens/forms/shop/usaphonenumber_form.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ShopScreen extends StatefulWidget {
@@ -192,6 +193,43 @@ class _ShopScreenState extends State<ShopScreen> with WidgetsBindingObserver {
                           context,
                           MaterialPageRoute(
                             builder: (context) => const VirtualCardIssueForm(),
+                          ),
+                        );
+                      },
+                    ),
+                    decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                        color: Color(0xFF00CAB2)),
+                    margin: const EdgeInsets.only(bottom: 10.0),
+                    padding: const EdgeInsets.only(left: 20.0),
+                    width: 325,
+                    height: 80,
+                  ),
+                  Container(
+                    child: TextButton(
+                      child: Row(
+                        children: [
+                          Container(
+                            child: Image.asset('images/icons/hand-mobile-phone-icon.png'),
+                            height: 25.0,
+                            margin: const EdgeInsets.only(right: 20.0),
+                            width: 25.0,
+                          ),
+                          Text(
+                            S.of(context).usaPhoneNumber,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'VarelaRoundRegular',
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold),
+                          )
+                        ],
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const UsaPhoneForm(),
                           ),
                         );
                       },

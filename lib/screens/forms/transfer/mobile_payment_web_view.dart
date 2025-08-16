@@ -63,9 +63,9 @@ class _MobilePaymentWebViewState extends State<MobilePaymentWebView> {
                     fontWeight: FontWeight.bold),
               ),
             ),
-            body: WebView(
-              initialUrl: url,
-            ),
+           // body: WebView(
+          //    initialUrl: url,
+           // ),
           );
   }
 }

@@ -260,7 +260,7 @@ class _TransferScreenState extends State<TransferScreen>
                             width: 35.0,
                           ),
                           Text(
-                            S.of(context).interntransfer,
+                            S.of(context).internTransfer,
                             style: const TextStyle(
                                 color: Colors.white,
                                 fontFamily: 'VarelaRoundRegular',

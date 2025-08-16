@@ -288,7 +288,7 @@ class _MovilPayTransferFormState extends State<MovilPayTransferForm>
                       child: ListView(
                         children: [
                           TransferDisclosureWidget(
-                              text: S.of(context).toMobileDisclosure),
+                              text: S.of(context).toVENDisclosure),
                           banksLoaded
                               ? Container(
                                   child: DropdownButton<MovilPayBank>(
@@ -387,7 +387,7 @@ class _MovilPayTransferFormState extends State<MovilPayTransferForm>
                             child: TextFormField(
                               decoration: InputDecoration(
                                   label: Text(
-                                    S.of(context).cellphone,
+                                    S.of(context).cellPhone,
                                     style: const TextStyle(
                                       color: Colors.black26,
                                       fontFamily: 'VarelaRoundRegular',

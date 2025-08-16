@@ -235,7 +235,7 @@ class _InvAchTransferFormState extends State<InvAchTransferForm>
     });
   }
 
-  //Execute registration
+  //Execute transaction
   _executeTransaction(BuildContext context) async {
     setState(() {
       isProcessing = true;
@@ -387,7 +387,7 @@ class _InvAchTransferFormState extends State<InvAchTransferForm>
                             child: TextFormField(
                               decoration: InputDecoration(
                                   label: Text(
-                                    'Monto (Maximo Q1,500.00)',
+                                    '(Maximo usd 500.00)',
                                     style: const TextStyle(
                                       color: Colors.black26,
                                       fontFamily: 'VarelaRoundRegular',
@@ -495,7 +495,7 @@ class _InvAchTransferFormState extends State<InvAchTransferForm>
                             child: TextFormField(
                               decoration: InputDecoration(
                                   label: Text(
-                                    'PIN Web',
+                                    S.of(context).webPin,
                                     style: const TextStyle(
                                       color: Colors.black26,
                                       fontFamily: 'VarelaRoundRegular',

@@ -1,0 +1,4 @@
+me.bgipay.gpay:style/NormalTheme = 0x7f030001
+me.bgipay.gpay:style/LaunchTheme = 0x7f030000
+me.bgipay.gpay:mipmap/ic_launcher = 0x7f020000
+me.bgipay.gpay:drawable/launch_background = 0x7f010000

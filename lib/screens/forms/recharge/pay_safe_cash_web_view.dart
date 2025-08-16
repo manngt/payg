@@ -53,9 +53,9 @@ class _PaySafeCashWebViewState extends State<PaySafeCashWebView>
           ),
         ),
       ),
-      body: WebView(
-        initialUrl: paySafeUrl,
-      ),
+     // body: WebView(
+     //   initialUrl: paySafeUrl,
+     // ),
     );
   }
 }

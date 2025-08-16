@@ -79,7 +79,7 @@ class _DrTransferFormState extends State<DrTransferForm>
                           children: [
                             SizedBox(
                               child: Text(
-                                S.of(context).AmountDOP,
+                                S.of(context).amountDOP,
                                 style: const TextStyle(
                                     fontWeight: FontWeight.bold),
                               ),
@@ -260,7 +260,7 @@ class _DrTransferFormState extends State<DrTransferForm>
           height: 150.0,
         ),
         title: Text(
-          S.of(context).toDrBankAccount,
+          S.of(context).toDRBankAccount,
           style: const TextStyle(
             color: Colors.white,
             fontFamily: 'VarealRoundRegular',
@@ -287,12 +287,12 @@ class _DrTransferFormState extends State<DrTransferForm>
                       child: ListView(
                         children: [
                           TransferDisclosureWidget(
-                              text: S.of(context).toMobileDisclosure),
+                              text: S.of(context).toDRDisclosure),
                           beneficiariesLoaded
                               ? Container(
                                   child: DropdownButton<DrBenef>(
                                     hint: Text(
-                                      S.of(context).selectDrBeneficiary,
+                                      S.of(context).selectDRBeneficiary,
                                       style: const TextStyle(
                                         color: Colors.black26,
                                         fontFamily: 'VarelaRoundRegular',
@@ -313,7 +313,7 @@ class _DrTransferFormState extends State<DrTransferForm>
                                               const EdgeInsets.only(left: 5.0),
                                           width: 250,
                                           child: Text(
-                                            drBenef.benefName.toString(),
+                                            '${drBenef.benefID} - ${drBenef.benefName}',
                                             style: const TextStyle(
                                               color: Colors.black,
                                               fontFamily: 'VarelaRoundRegular',

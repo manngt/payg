@@ -6,7 +6,6 @@ import 'package:gpay/services/api_resources.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:enough_convert/enough_convert.dart';
 
-import 'api_resources.dart';
 
 class TransferServices {
   static Future<dynamic> getCHolderID() async {
@@ -560,6 +559,44 @@ class TransferServices {
         return json.decode(decoded);
       } catch (e) {
         return 'Error json deoce: ${e.toString()}';
+      }
+    } else {
+      return 'Error en el servidor: ${response.body}';
+    }
+  }
+
+  static Future<dynamic> getMexicoTransfer(
+      String reqPassword,
+      String reqAmount,
+      String reqBankID,
+      String reqLastName,
+      String reqFirstName,
+      String reqRecipient,
+      String reqDocType,
+      ) async {
+    //get CHolderID
+    var reqCHolderID = await getCHolderID();
+    //Prepare Uri
+    var url = Uri.parse(
+        '${ApiResources.baseUri! + ApiResources.mexTransferUri}?ReqMerchantID=${ApiResources.reqMerchantID}&ReqToken=${ApiResources.reqToken}&ReqCHolderID=$reqCHolderID&ReqPassword=$reqPassword&ReqFirstName=$reqFirstName&ReqLastName=$reqLastName&ReqDocType=$reqDocType&ReqRecipient=$reqRecipient&ReqBankID=$reqBankID&ReqAmount=$reqAmount');
+    //Send card transfer
+    http.Response response;
+    try {
+      response = await http.get(url, headers: {
+        HttpHeaders.contentTypeHeader: "application/x-www-form-urlencoded"
+      });
+    } catch (e) {
+      return 'Error: ${e.toString()}';
+    }
+    //validates that http response is ok code 200
+    if (response.statusCode == 200) {
+      //if is ok return the decoded body of response, returns: CHolderID, UserName, CardNo, Currency and Balance
+      const codec = Windows1252Codec(allowInvalid: false);
+      final decoded = codec.decode(response.bodyBytes);
+      try {
+        return json.decode(decoded);
+      } catch (e) {
+        return 'Error json decode: ${e.toString()}';
       }
     } else {
       return 'Error en el servidor: ${response.body}';

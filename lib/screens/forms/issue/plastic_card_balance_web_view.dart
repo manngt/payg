@@ -30,9 +30,9 @@ class _PlasticCardWebViewState extends State<PlasticCardWebView> {
               fontWeight: FontWeight.bold),
         ),
       ),
-      body: WebView(
-        initialUrl: url,
-      ),
+     // body: WebView(
+     //   initialUrl: url,
+    //  ),
     );
   }
 }

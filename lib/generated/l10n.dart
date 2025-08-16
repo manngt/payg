@@ -100,6 +100,26 @@ class S {
     );
   }
 
+  /// `Amount DOP`
+  String get amountDOP {
+    return Intl.message(
+      'Amount DOP',
+      name: 'amountDOP',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amount MXN`
+  String get amountMXN {
+    return Intl.message(
+      'Amount MXN',
+      name: 'amountMXN',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Amount Debited`
   String get amountDebited {
     return Intl.message(
@@ -130,11 +150,21 @@ class S {
     );
   }
 
-  /// `Rate`
-  String get rate {
+  /// `Bank Account Nro`
+  String get bankAccountNro {
     return Intl.message(
-      'Exchange Rate',
-      name: 'rate',
+      'Bank Account Nro',
+      name: 'bankAccountNro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bank Account Code`
+  String get bankAccountCode {
+    return Intl.message(
+      'Bank Account Code',
+      name: 'bankAccountCode',
       desc: '',
       args: [],
     );
@@ -145,6 +175,16 @@ class S {
     return Intl.message(
       'Balance',
       name: 'balance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Beneficiary ID`
+  String get benefId {
+    return Intl.message(
+      'Beneficiary ID',
+      name: 'benefId',
       desc: '',
       args: [],
     );
@@ -190,16 +230,6 @@ class S {
     );
   }
 
-  /// `RD Beneficiary ID`
-  String get benefId {
-    return Intl.message(
-      'DR Beneficiary ID',
-      name: 'benefId',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Card Number`
   String get cardNumber {
     return Intl.message(
@@ -230,11 +260,41 @@ class S {
     );
   }
 
+  /// `Cedula Number`
+  String get cedulaNumber {
+    return Intl.message(
+      'Cedula Number',
+      name: 'cedulaNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cell Phone`
+  String get cellPhone {
+    return Intl.message(
+      'Cell Phone',
+      name: 'cellPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Change`
   String get change {
     return Intl.message(
       'Change',
       name: 'change',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change Password`
+  String get changePassword {
+    return Intl.message(
+      'Change Password',
+      name: 'changePassword',
       desc: '',
       args: [],
     );
@@ -310,10 +370,10 @@ class S {
     );
   }
 
-  /// `Debited USD`
+  /// `Debited in USD`
   String get debitedusd {
     return Intl.message(
-      'Debited USD',
+      'Debited in USD',
       name: 'debitedusd',
       desc: '',
       args: [],
@@ -360,6 +420,56 @@ class S {
     );
   }
 
+  /// `Document Number`
+  String get documentNumber {
+    return Intl.message(
+      'Document Number',
+      name: 'documentNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dominican Republic`
+  String get dominicanRepublic {
+    return Intl.message(
+      'Dominican Republic',
+      name: 'dominicanRepublic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `DR Beneficiary`
+  String get drBeneficiary {
+    return Intl.message(
+      'DR Beneficiary',
+      name: 'drBeneficiary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `VEN Beneficiary`
+  String get venBeneficiary {
+    return Intl.message(
+      'VEN Beneficiary',
+      name: 'vnBeneficiary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `DR Bank Account`
+  String get drBankAccount {
+    return Intl.message(
+      'DR Bank Account',
+      name: 'drBankAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Email`
   String get email {
     return Intl.message(
@@ -390,6 +500,16 @@ class S {
     );
   }
 
+  /// `Fee`
+  String get fee {
+    return Intl.message(
+      'Fee',
+      name: 'fee',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `GPS Account`
   String get gpsAccount {
     return Intl.message(
@@ -405,6 +525,16 @@ class S {
     return Intl.message(
       'GPS Transactions',
       name: 'gpsTransactions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Guatemala`
+  String get guatemala {
+    return Intl.message(
+      'Guatemala',
+      name: 'guatemala',
       desc: '',
       args: [],
     );
@@ -430,21 +560,21 @@ class S {
     );
   }
 
-  /// `Cedula Number`
-  String get cedulaNumber {
-    return Intl.message(
-      'Cedula Number',
-      name: 'cedulaNumber',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Inserted`
   String get inserted {
     return Intl.message(
       'Inserted',
       name: 'inserted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Intern Transfer`
+  String get internTransfer {
+    return Intl.message(
+      'Intern Transfer',
+      name: 'internTransfer',
       desc: '',
       args: [],
     );
@@ -480,36 +610,6 @@ class S {
     );
   }
 
-  /// `Dominican Republic`
-  String get domrepublic {
-    return Intl.message(
-      'Dominican Republic',
-      name: 'domrepublic',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Guatemala`
-  String get guatemala {
-    return Intl.message(
-      'Guatemala',
-      name: 'guatemala',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Venezuela`
-  String get venezuela {
-    return Intl.message(
-      'Venezuela',
-      name: 'venezuela',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Menu`
   String get menu {
     return Intl.message(
@@ -535,6 +635,16 @@ class S {
     return Intl.message(
       'Merchant Password',
       name: 'merchantPassword',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mexico`
+  String get mexico {
+    return Intl.message(
+      'Mexico',
+      name: 'mexico',
       desc: '',
       args: [],
     );
@@ -570,26 +680,6 @@ class S {
     );
   }
 
-  /// `No DR Beneficiary`
-  String get noDrBeneficiary {
-    return Intl.message(
-      'No DR Beneficiary',
-      name: 'noDrBeneficiary',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `DR Bank Account`
-  String get drBankAccount {
-    return Intl.message(
-      'Bank Account Nro',
-      name: 'drBankAccount',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `No Bills`
   String get noBills {
     return Intl.message(
@@ -615,6 +705,16 @@ class S {
     return Intl.message(
       'Note',
       name: 'note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `DR Beneficiary Nro`
+  String get noDrBeneficiary {
+    return Intl.message(
+      'DR Beneficiary Nro',
+      name: 'noDrBeneficiary',
       desc: '',
       args: [],
     );
@@ -650,16 +750,6 @@ class S {
     );
   }
 
-  /// `Change Password`
-  String get changepassword {
-    return Intl.message(
-      'Change Password',
-      name: 'changepassword',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Pay`
   String get pay {
     return Intl.message(
@@ -680,11 +770,31 @@ class S {
     );
   }
 
-  /// `PayPal Transfer`
+  /// `payPal Transfer`
   String get payPalTransfer {
     return Intl.message(
-      'PayPal Transfer',
+      'payPal Transfer',
       name: 'payPalTransfer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `To perform this transaction, you must has been do the Transfer from your PayPal Account to us`
+  String get paypalDisclosure {
+    return Intl.message(
+      'To perform this transaction, you must has been do the Transfer from your PayPal Account to us',
+      name: 'paypalDisclosure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `To perform this transaction, you must: 1- Send the transfer from your own PayPal (Button PayPal Transfer) 2- Request the Transfer when done (Button PayPal Load)`
+  String get paypalDisclosureTransfer {
+    return Intl.message(
+      'To perform this transaction, you must: 1- Send the transfer from your own PayPal (Button PayPal Transfer) 2- Request the Transfer when done (Button PayPal Load)',
+      name: 'paypalDisclosureTransfer',
       desc: '',
       args: [],
     );
@@ -710,11 +820,11 @@ class S {
     );
   }
 
-  /// `CellPhone`
-  String get cellphone {
+  /// `Phone Number`
+  String get phoneNumber {
     return Intl.message(
-      'Cell Phone',
-      name: 'cellphone',
+      'Phone Number',
+      name: 'phoneNumber',
       desc: '',
       args: [],
     );
@@ -775,6 +885,16 @@ class S {
     return Intl.message(
       'QR Load',
       name: 'qrLoad',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rate`
+  String get rate {
+    return Intl.message(
+      'Rate',
+      name: 'rate',
       desc: '',
       args: [],
     );
@@ -890,16 +1010,6 @@ class S {
     );
   }
 
-  /// `Transfer Amount DRP`
-  String get AmountDOP {
-    return Intl.message(
-      'Transferred DOP',
-      name: 'AmountDOP',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Scan QR`
   String get scanQr {
     return Intl.message(
@@ -930,16 +1040,6 @@ class S {
     );
   }
 
-  /// `Select DR Beneficiary`
-  String get selectDrBeneficiary {
-    return Intl.message(
-      'Select DR Beneficiary',
-      name: 'selectDrBeneficiary',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Select Card`
   String get selectCard {
     return Intl.message(
@@ -960,31 +1060,41 @@ class S {
     );
   }
 
+  /// `Select DR Bank`
+  String get selectDRBank {
+    return Intl.message(
+      'Select DR Bank',
+      name: 'selectDRBank',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select DR Beneficiary`
+  String get selectDRBeneficiary {
+    return Intl.message(
+      'Select DR Beneficiary',
+      name: 'selectDRBeneficiary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select VEN Beneficiary`
+  String get selectVENBeneficiary {
+    return Intl.message(
+      'Select VEN Beneficiary',
+      name: 'selectVENBeneficiary',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Select GPS Account`
   String get selectGpsAccount {
     return Intl.message(
       'Select GPS Account',
       name: 'selectGpsAccount',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Select DR Bank`
-  String get selectDrBank {
-    return Intl.message(
-      'Select DR Bank',
-      name: 'selectDrBank',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// ` To LLEGA Account`
-  String get toLLEGAAccount {
-    return Intl.message(
-      'To LLEGA Account',
-      name: 'toLLEGAAccount',
       desc: '',
       args: [],
     );
@@ -1100,51 +1210,11 @@ class S {
     );
   }
 
-  /// `Intern Transfer`
-  String get interntransfer {
-    return Intl.message(
-      'Intern Transfer',
-      name: 'interntransfer',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `International Transfer`
-  String get internationaltransfer {
-    return Intl.message(
-      'International Transfer',
-      name: 'internationaltransfer',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `To perform this transaction, you must maintain a minimum balance of $5.00 in your account.`
   String get transfersDisclosure {
     return Intl.message(
       'To perform this transaction, you must maintain a minimum balance of \$5.00 in your account.',
       name: 'transfersDisclosure',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `To perform this transaction, you must has been do the Transfer from your PayPal Account to us`
-  String get paypalDisclosure {
-    return Intl.message(
-      'To perform this transaction, you must has been do the Transfer from your PayPal Account to us',
-      name: 'paypalDisclosure',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `To perform this transfer`
-  String get paypalDisclosureTransfer {
-    return Intl.message(
-      'To perform this transaction, you must: 1- Send the transfer from your own PayPal (Button PayPal Transfer) 2- Request the Transfer when done (Button PayPal Load)',
-      name: 'paypalDisclosureTransfer',
       desc: '',
       args: [],
     );
@@ -1160,21 +1230,11 @@ class S {
     );
   }
 
-  /// `To LLEGA Accounts`
+  /// `To LLEGA Account`
   String get tollegaAccounts {
     return Intl.message(
-      'To LLEGA Accounts',
+      'To LLEGA Account',
       name: 'tollegaAccounts',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `To DR Bank Account`
-  String get toDrBankAccount {
-    return Intl.message(
-      'To DR Bank Account',
-      name: 'toDrBankAccount',
       desc: '',
       args: [],
     );
@@ -1190,21 +1250,71 @@ class S {
     );
   }
 
-  /// `To Mobile Pay`
+  /// `To Mobil Pay`
   String get toMobile {
     return Intl.message(
-      'To Mobile Pay',
+      'To Mobil Pay',
       name: 'toMobile',
       desc: '',
       args: [],
     );
   }
 
-  /// `The maximum amount allowed for this transaction is $50.00.`
+  /// `To Mexico Transfer`
+  String get toMexico {
+    return Intl.message(
+      'To Mexico Transfer',
+      name: 'toMexico',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The maximum amount allowed for this transaction is $100.00.`
   String get toMobileDisclosure {
     return Intl.message(
       'The maximum amount allowed for this transaction is \$100.00.',
       name: 'toMobileDisclosure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The maximum amount allowed for this transaction is $250.00.`
+  String get toDRDisclosure {
+    return Intl.message(
+      'The maximum amount allowed for this transaction is \$250.00.',
+      name: 'toDRDisclosure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The maximum amount allowed for this transaction is $100.00.`
+  String get toVENDisclosure {
+    return Intl.message(
+      'The maximum amount allowed for this transaction is \$100.00.',
+      name: 'toVENDisclosure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The maximum amount allowed for this transaction is $250.00.`
+  String get toMexDisclosure {
+    return Intl.message(
+      'The maximum amount allowed for this transaction is \$250.00.',
+      name: 'toMexDisclosure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The cost is $3.00 Monthly. You get 100 SMS Monthly on your Email Account`
+  String get usaPhoneDisclosure {
+    return Intl.message(
+      'The cost is \$3.00 Monthly. You get 100 SMS Monthly on your Email Account',
+      name: 'usaPhoneDisclosure',
       desc: '',
       args: [],
     );
@@ -1220,21 +1330,11 @@ class S {
     );
   }
 
-  /// `DR Banks`
-  String get drBank {
+  /// `To DR Bank Account`
+  String get toDRBankAccount {
     return Intl.message(
-      'DR Banks',
-      name: 'drBank',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `DR Beneficiary`
-  String get drBeneficiary {
-    return Intl.message(
-      'DR Beneficiary',
-      name: 'drBeneficiary',
+      'To DR Bank Account',
+      name: 'toDRBankAccount',
       desc: '',
       args: [],
     );
@@ -1255,6 +1355,26 @@ class S {
     return Intl.message(
       'To Plastic Card',
       name: 'toVisaCard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `By USA Phone Number`
+  String get usaPhoneNumber {
+    return Intl.message(
+      'By USA Phone Number',
+      name: 'usaPhoneNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Venezuela`
+  String get venezuela {
+    return Intl.message(
+      'Venezuela',
+      name: 'venezuela',
       desc: '',
       args: [],
     );
@@ -1300,10 +1420,10 @@ class S {
     );
   }
 
-  /// `Virtual Card Transactions`
+  /// `Virtual Card\n Transactions`
   String get virtualCardTransactions {
     return Intl.message(
-      'Virtual Card Transactions',
+      'Virtual Card\n Transactions',
       name: 'virtualCardTransactions',
       desc: '',
       args: [],
@@ -1330,10 +1450,10 @@ class S {
     );
   }
 
-  /// `Plastic Card Transactions`
+  /// `Plastic Card\n Transactions`
   String get visaTransactions {
     return Intl.message(
-      'Plastic Card Transactions',
+      'Plastic Card\n Transactions',
       name: 'visaTransactions',
       desc: '',
       args: [],

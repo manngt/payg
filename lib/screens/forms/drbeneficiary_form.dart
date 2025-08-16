@@ -334,7 +334,7 @@ class _DrBeneficiaryFormState extends State<DrBeneficiaryForm> {
                         ),
                         Container(
                           child: DropdownButton<DrBank>(
-                            hint: Text(S.of(context).selectDrBank),
+                            hint: Text(S.of(context).selectDRBank),
                             value: drBankSelected,
                             onChanged: (DrBank? value) {
                               setState(() {
@@ -350,7 +350,7 @@ class _DrBeneficiaryFormState extends State<DrBeneficiaryForm> {
                                   child: Text(
                                     drBank.bankName.toString(),
                                     style: const TextStyle(
-                                      fontSize: 20.0,
+                                      fontSize: 16.0,
                                       fontFamily: "NanumGothic Bold",
                                     ),
                                   ),

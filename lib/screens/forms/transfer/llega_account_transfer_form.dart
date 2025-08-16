@@ -266,7 +266,7 @@ class _LlegaAccountTransferFormState extends State<LlegaAccountTransferForm>
                             child: TextFormField(
                               decoration: InputDecoration(
                                   label: Text(
-                                    S.of(context).toLLEGAAccount,
+                                    S.of(context).tollegaAccounts,
                                     style: const TextStyle(
                                       color: Colors.black26,
                                       fontFamily: 'VarelaRoundRegular',
@@ -359,6 +359,7 @@ class _LlegaAccountTransferFormState extends State<LlegaAccountTransferForm>
                                     ),
                                   ),
                                   border: InputBorder.none),
+                              keyboardType: TextInputType.phone,
                               obscureText: true,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {

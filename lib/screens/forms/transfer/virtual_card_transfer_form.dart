@@ -355,6 +355,7 @@ class _VirtualCardTransferFormState extends State<VirtualCardTransferForm>
                                     ),
                                   ),
                                   border: InputBorder.none),
+                              keyboardType: TextInputType.phone,
                               obscureText: true,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {

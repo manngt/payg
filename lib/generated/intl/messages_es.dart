@@ -28,12 +28,17 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Agregado Satisfactoriamente"),
         "address": MessageLookupByLibrary.simpleMessage("Direccion"),
         "amount": MessageLookupByLibrary.simpleMessage("Monto"),
+        "amountDOP": MessageLookupByLibrary.simpleMessage("Monto en DOP"),
         "amountDebited": MessageLookupByLibrary.simpleMessage("Monto Debitado"),
+        "amountMXN": MessageLookupByLibrary.simpleMessage("Monto en MXN"),
         "authorization": MessageLookupByLibrary.simpleMessage("Autorizacion"),
         "balance": MessageLookupByLibrary.simpleMessage("Balance"),
         "bank": MessageLookupByLibrary.simpleMessage("Banco"),
+        "bankAccountCode":
+            MessageLookupByLibrary.simpleMessage("Codigo Cuenta de Banco"),
         "bankAccountNro":
-              MessageLookupByLibrary.simpleMessage("Cuenta de Banco Nro"),
+            MessageLookupByLibrary.simpleMessage("Nro Cuenta de Banco"),
+        "benefId": MessageLookupByLibrary.simpleMessage("ID Beneficiario"),
         "bills": MessageLookupByLibrary.simpleMessage("Facturas"),
         "cancelAccount":
             MessageLookupByLibrary.simpleMessage("Cancelar Cuenta"),
@@ -44,11 +49,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "cashAppPay": MessageLookupByLibrary.simpleMessage("Pago con CashApp"),
         "cashAppPayRequest":
             MessageLookupByLibrary.simpleMessage("Solicitar \npago CashApp"),
-        "cedulaNumber": MessageLookupByLibrary.simpleMessage("Numero de Cedula"),
+        "cedulaNumber":
+            MessageLookupByLibrary.simpleMessage("Numero de Cedula"),
         "cellPhone": MessageLookupByLibrary.simpleMessage("Telef Celular"),
         "change": MessageLookupByLibrary.simpleMessage("Cambiar"),
         "changePassword":
-                MessageLookupByLibrary.simpleMessage("Cambiar Contraseña"),
+            MessageLookupByLibrary.simpleMessage("Cambiar Contraseña"),
         "checkIdentity":
             MessageLookupByLibrary.simpleMessage("Verificar Identidad"),
         "city": MessageLookupByLibrary.simpleMessage("Ciudad"),
@@ -57,26 +63,35 @@ class MessageLookup extends MessageLookupByLibrary {
         "credentials": MessageLookupByLibrary.simpleMessage("Credenciales"),
         "credit": MessageLookupByLibrary.simpleMessage("Credito"),
         "debited": MessageLookupByLibrary.simpleMessage("Debitado"),
+        "debitedusd": MessageLookupByLibrary.simpleMessage("Debitado en USD"),
         "deposit": MessageLookupByLibrary.simpleMessage("Deposito"),
         "depositRequest":
             MessageLookupByLibrary.simpleMessage("Solicitar Depósito"),
         "description": MessageLookupByLibrary.simpleMessage("Descripcion"),
+        "documentNumber":
+            MessageLookupByLibrary.simpleMessage("Numero de Documento"),
         "documentType": MessageLookupByLibrary.simpleMessage("Tipo Documento"),
         "dominicanRepublic":
-                  MessageLookupByLibrary.simpleMessage("Republica Dominicana"),
-        "drBeneficiary": MessageLookupByLibrary.simpleMessage("Beneficiario en RD"),
+            MessageLookupByLibrary.simpleMessage("Republica Dominicana"),
+        "drBankAccount":
+            MessageLookupByLibrary.simpleMessage("Cuenta Bancaria RD"),
+        "drBeneficiary":
+            MessageLookupByLibrary.simpleMessage("Beneficiario en RD"),
         "email": MessageLookupByLibrary.simpleMessage("Email"),
         "endDateReport":
             MessageLookupByLibrary.simpleMessage("Fecha Final Reporte"),
+        "fee": MessageLookupByLibrary.simpleMessage("Cargo"),
         "firstName": MessageLookupByLibrary.simpleMessage("Primer Nombre"),
         "gpsAccount": MessageLookupByLibrary.simpleMessage("Cuenta GPS"),
         "gpsTransactions":
             MessageLookupByLibrary.simpleMessage("Transacciones GPS"),
+        "guatemala": MessageLookupByLibrary.simpleMessage("Guatemala"),
         "help": MessageLookupByLibrary.simpleMessage("Ayuda"),
         "identificationNumber":
             MessageLookupByLibrary.simpleMessage("No Identificacion"),
         "inserted": MessageLookupByLibrary.simpleMessage("Insertado"),
-        "internTransfer": MessageLookupByLibrary.simpleMessage("Transf Internac"),
+        "internTransfer":
+            MessageLookupByLibrary.simpleMessage("Transf Internac"),
         "invoiceAddress":
             MessageLookupByLibrary.simpleMessage("Dirección de Facturación"),
         "lastName": MessageLookupByLibrary.simpleMessage("Apellido"),
@@ -85,12 +100,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "merchant": MessageLookupByLibrary.simpleMessage("Comercio"),
         "merchantPassword":
             MessageLookupByLibrary.simpleMessage("Clave Comercio"),
+        "mexico": MessageLookupByLibrary.simpleMessage("Mexico"),
         "names": MessageLookupByLibrary.simpleMessage("Nombres"),
         "newWebPin": MessageLookupByLibrary.simpleMessage("Nuevo Web Pin"),
         "noBankAccounts":
             MessageLookupByLibrary.simpleMessage("Sin Cuentas Bancarias"),
         "noBills": MessageLookupByLibrary.simpleMessage("Sin Facturas"),
         "noCards": MessageLookupByLibrary.simpleMessage("Sin Tarjetas"),
+        "noDrBeneficiary":
+            MessageLookupByLibrary.simpleMessage("Nro Beneficiario RD"),
         "note": MessageLookupByLibrary.simpleMessage("Nota"),
         "password": MessageLookupByLibrary.simpleMessage("Contraseña"),
         "passwordDoesNotMatch":
@@ -99,9 +117,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Recuperar Contraseña"),
         "pay": MessageLookupByLibrary.simpleMessage("Pagar"),
         "payPalLoad": MessageLookupByLibrary.simpleMessage("Recarga Paypal"),
+        "payPalTransfer":
+            MessageLookupByLibrary.simpleMessage("Transferir a PayPal"),
         "paySafeCodeRequest":
             MessageLookupByLibrary.simpleMessage("Solicitar \nCódigo PaySafe"),
+        "paypalDisclosure": MessageLookupByLibrary.simpleMessage(
+            "Para realizar esta transacción, debe haber realizado la transferencia desde su cuenta PayPal hacia nosotros."),
+        "paypalDisclosureTransfer": MessageLookupByLibrary.simpleMessage(
+            "Para realizar esta transacción deberás: 1- Enviar la transferencia desde tu propio PayPal (Botón Transferencia PayPal) 2- Solicitar la Transferencia al finalizar (Botón Cargar PayPal)"),
         "phone": MessageLookupByLibrary.simpleMessage("Telefono"),
+        "phoneNumber": MessageLookupByLibrary.simpleMessage("Numero Telefono"),
         "postalCode": MessageLookupByLibrary.simpleMessage("Codigo Postal"),
         "processedCorrectly":
             MessageLookupByLibrary.simpleMessage("Procesado Correctamente"),
@@ -109,7 +134,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "promotionalCode":
             MessageLookupByLibrary.simpleMessage("Codigo Promocional"),
         "province": MessageLookupByLibrary.simpleMessage("Provincia"),
-        "qrLoad": MessageLookupByLibrary.simpleMessage("Recarga QR"),
+        "qrLoad": MessageLookupByLibrary.simpleMessage("Caraga QR"),
+        "rate": MessageLookupByLibrary.simpleMessage("Tasa de Cambio"),
         "receiver": MessageLookupByLibrary.simpleMessage("Receptor"),
         "recipient": MessageLookupByLibrary.simpleMessage("Destinatario"),
         "reference": MessageLookupByLibrary.simpleMessage("Referencia"),
@@ -133,8 +159,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Seleccionar Pais"),
         "selectDRBank":
             MessageLookupByLibrary.simpleMessage("Seleccione Banco RD"),
-        "selectDRBeneficiary":
-            MessageLookupByLibrary.simpleMessage("Seleccione Beneficiario RD"),
+        "selectDRBeneficiary": MessageLookupByLibrary.simpleMessage(
+            "Seleccione Cuenta Beneficiario RD"),
         "selectGpsAccount":
             MessageLookupByLibrary.simpleMessage("Seleccciona Cuenta GPS"),
         "send": MessageLookupByLibrary.simpleMessage("Enviar"),
@@ -145,26 +171,38 @@ class MessageLookup extends MessageLookupByLibrary {
         "signIn": MessageLookupByLibrary.simpleMessage("Iniciar Sesion"),
         "signUp": MessageLookupByLibrary.simpleMessage("Crear Cuenta"),
         "surnames": MessageLookupByLibrary.simpleMessage("Apellidos"),
+        "toDRBankAccount":
+            MessageLookupByLibrary.simpleMessage("Hacia Bancos en RD"),
+        "toDRDisclosure": MessageLookupByLibrary.simpleMessage(
+            "El monto máximo permitido para esta transacción es de \$250.00."),
         "toGpsAccounts":
             MessageLookupByLibrary.simpleMessage("Hacia Cuentas \n GPS"),
-        "toLLEGAAccount":
-            MessageLookupByLibrary.simpleMessage("Hacia Cuenta LLEGA"),
+        "toMexDisclosure": MessageLookupByLibrary.simpleMessage(
+            "El monto máximo permitido para esta transacción es de \$250.00."),
+        "toMexico": MessageLookupByLibrary.simpleMessage("Transfer a Mexico "),
         "toMobile": MessageLookupByLibrary.simpleMessage("Pago Movil"),
         "toMobileDisclosure": MessageLookupByLibrary.simpleMessage(
-            "El monto máximo permitido para esta transacción es de \$50.00."),
-        "toUSBank": MessageLookupByLibrary.simpleMessage("Hacia Bancos USA"),
-        "toDRBankAccount":
-                  MessageLookupByLibrary.simpleMessage("Hacia Bancos en RD"),
+            "El monto máximo permitido para esta transacción es de \$100.00."),
+        "toUSBank": MessageLookupByLibrary.simpleMessage("Hacia Bancos US"),
+        "toVENDisclosure": MessageLookupByLibrary.simpleMessage(
+            "El monto máximo permitido para esta transacción es de \$100.00."),
         "toVirtualCard":
             MessageLookupByLibrary.simpleMessage("Hacia Tarjeta \nVirtual"),
         "toVisaCard":
             MessageLookupByLibrary.simpleMessage("Hacia \nTarjeta Física"),
         "token": MessageLookupByLibrary.simpleMessage("Token"),
+        "tollegaAccounts":
+            MessageLookupByLibrary.simpleMessage("a Cuenta LLEGA"),
         "transfer": MessageLookupByLibrary.simpleMessage("Transferir"),
         "transfersDisclosure": MessageLookupByLibrary.simpleMessage(
             "Para poder realizar esta transacción, debe dejar un saldo mínimo de \$5.00 en su cuenta."),
+        "usaPhoneDisclosure": MessageLookupByLibrary.simpleMessage(
+            "El costo del plan es \$3.00 Mensuales. Usted recibe hasta 100 SMS al Mes en su cuenta de Correo"),
+        "usaPhoneNumber": MessageLookupByLibrary.simpleMessage(
+            "Comprar Numero \n Telefono USA"),
         "user": MessageLookupByLibrary.simpleMessage("Usuario"),
         "userId": MessageLookupByLibrary.simpleMessage("ID Usuario"),
+        "venezuela": MessageLookupByLibrary.simpleMessage("Venezuela"),
         "viewTransactions":
             MessageLookupByLibrary.simpleMessage("Ver Transacciones"),
         "virtualCard": MessageLookupByLibrary.simpleMessage("Tarjeta Virtual"),

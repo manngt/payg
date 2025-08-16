@@ -1,0 +1,14 @@
+[
+  {
+    "ID": "RFC",
+    "Description": "Registro Federal Contribuyente / Federal Taxpayer Registry"
+  },
+  {
+    "ID": "CURP",
+    "Description":"Clave Unica Registro Poblacional / Unique Key Population Registry"
+  },
+  {
+    "ID": "PA",
+    "Description":"PASAPORTE / PASSPORT"
+  }
+]
